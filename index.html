@@ -112,14 +112,15 @@ main{max-width:760px;margin:0 auto;padding:16px 16px calc(110px + env(safe-area-
 .fwrap .field input,.fwrap .field select{width:100%;height:54px;border:1.5px solid var(--line);border-radius:14px;padding:18px 16px 0;font:500 16px Inter,sans-serif;color:var(--ink);background:#fff;outline:none;appearance:none;-webkit-appearance:none}
 .fwrap .field input:focus,.fwrap .field select:focus{border-color:var(--brand)}
 .fwrap .field input:focus+label,.fwrap .field input:not(:placeholder-shown)+label,.field.up label{top:8px;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--brand)}
+.fwrap .field input[type=date]{padding-left:13px;text-align:left;display:block;min-width:0}
 .seg{display:grid;grid-template-columns:1fr 1fr;background:#ebe7f0;border-radius:14px;padding:4px;margin-bottom:12px}
 .seg button{height:42px;border:0;border-radius:11px;background:none;font-weight:700;color:var(--mut)}
 .seg button.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px #0002}
 .sig{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:12px}
-.sig .sp{width:110px;height:52px;border-radius:10px;background:repeating-conic-gradient(#f1eef5 0 25%,#fff 0 50%) 0 0/14px 14px;display:grid;place-items:center;flex:none;overflow:hidden}
-.sig .sp img{max-width:100%;max-height:100%}
-.sig b{font-size:15px;flex:1}
-.sig button{border:0;background:var(--tint);color:var(--brand);font-weight:700;border-radius:10px;height:38px;padding:0 14px}
+.sig .sp{width:92px;height:52px;border-radius:10px;background:repeating-conic-gradient(#f1eef5 0 25%,#fff 0 50%) 0 0/14px 14px;display:grid;place-items:center;flex:none;overflow:hidden}
+.sig .sp img{width:100%;height:100%;object-fit:contain;display:block}
+.sig b{font-size:15px;flex:1;min-width:0}
+.sig button{flex:none;border:0;background:var(--tint);color:var(--brand);font-weight:700;border-radius:10px;height:38px;padding:0 14px}
 .sig .rm{background:#fdecee;color:#c0262d;padding:0 10px}
 .fbar{padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}
 .fbar .primary,.crop .primary{background:var(--brand);box-shadow:0 10px 24px color-mix(in srgb,var(--brand) 40%,transparent);margin:0}
@@ -132,6 +133,18 @@ main{max-width:760px;margin:0 auto;padding:16px 16px calc(110px + env(safe-area-
 .row:active{transform:scale(.985)}
 .av{overflow:hidden}
 .av img{width:100%;height:100%;object-fit:cover;display:block}
+
+
+/* ============ CARD VIEWER ============ */
+.fh .edit{border:0;background:var(--tint);color:var(--brand);font-weight:700;border-radius:12px;height:42px;padding:0 16px}
+.vbody{flex:1;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:16px;background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--brand) 14%,#fff),var(--bg) 70%)}
+.zoom{transform-origin:0 0;perspective:1800px;width:324px;height:514px}
+.flipper{position:relative;width:324px;height:514px;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.3,.8,.2,1)}
+.flipper.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;overflow:hidden;box-shadow:0 24px 50px #0003,0 2px 6px #0002}
+.face.bk{transform:rotateY(180deg)}
+.card{position:relative;width:324px;height:514px;overflow:hidden;font-family:Inter,sans-serif;color:#1a1a1a;box-sizing:border-box}
+.menu button.dsig{color:var(--brand);margin-bottom:8px}
 
 /* ============ WELCOME ============ */
 .overlay{position:fixed;inset:0;z-index:50;background:linear-gradient(170deg,#1b0b29,#3a0f5a 60%,#4a1636);overflow:auto;display:flex;animation:fade .3s}
@@ -194,7 +207,7 @@ main{max-width:760px;margin:0 auto;padding:16px 16px calc(110px + env(safe-area-
   </header>
   <div class="menu hide" id="menu">
     <b id="mName"></b><span class="pill" id="mRole"></span>
-    <button id="out">Sign out</button>
+    <button class="dsig hide" id="dirSig">Director signature</button><button id="out">Sign out</button>
   </div>
   <main>
     <section class="cover">
@@ -249,6 +262,22 @@ main{max-width:760px;margin:0 auto;padding:16px 16px calc(110px + env(safe-area-
 <input type="file" id="pFile" accept="image/*" class="hide">
 <input type="file" id="sFile" accept="image/*" class="hide">
 
+
+<!-- CARD VIEWER -->
+<div id="view" class="full hide">
+  <div class="fh">
+    <button class="x" id="vClose" aria-label="Close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <b id="vTitle"></b>
+    <button class="edit" id="vEdit">Edit</button>
+  </div>
+  <div class="vbody">
+    <div id="stage"></div>
+    <div class="seg" id="vSeg" style="width:220px;margin:0"><button data-s="front" class="on">Front</button><button data-s="back">Back</button></div>
+  </div>
+  <div class="fbar"><div class="fwrap"><button class="primary" id="vPrint">Print card</button></div></div>
+</div>
+<input type="file" id="dFile" accept="image/*" class="hide">
+
 <!-- WELCOME POPUP -->
 <div id="welcome" class="overlay hide">
   <div class="w">
@@ -261,12 +290,13 @@ main{max-width:760px;margin:0 auto;padding:16px 16px calc(110px + env(safe-area-
 <div id="toast"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script src="config.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const sb = supabase.createClient(APP_CONFIG.SUPABASE_URL, APP_CONFIG.SUPABASE_KEY);
 const LOGOS = { CMC: 'logos/cmc-logo-transparent.svg', TSL: 'logos/tsl-logo.svg' };
-const STAFF_COLS = 'id,company_id,office_id,full_name,title,staff_no,status,created_at,photo_path,thumb_path,signature_path,joined_on';
+const STAFF_COLS = 'id,company_id,office_id,full_name,title,staff_no,status,created_at,photo_path,thumb_path,signature_path,joined_on,verify_token';
 const BUCKET = 'staff-media';
 const S = { offices: [], me: null, companies: [], staff: [], current: null };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -317,6 +347,7 @@ async function boot(){
   $('avatar').textContent = initials(S.me.full_name || session.user.email);
   $('mName').textContent = S.me.full_name || session.user.email;
   $('mRole').textContent = S.me.role.toUpperCase();
+  $('dirSig').classList.toggle('hide', !['admin','support'].includes(S.me.role));
   view('app');
 
   if (!S.companies.length) { $('cName').textContent = 'No company assigned'; $('hName').textContent = 'No company'; renderList(); return; }
@@ -384,7 +415,7 @@ function renderList(){
 $('q').oninput = renderList;
 $('hSwitch').onclick = openWelcome;
 $('add').onclick = () => openForm(null);
-$('list').onclick = e => { const r = e.target.closest('.row'); if (r) openForm(S.staff.find(x => x.id === r.dataset.id)); };
+$('list').onclick = e => { const r = e.target.closest('.row'); if (r) openCard(S.staff.find(x => x.id === r.dataset.id)); };
 $('avatar').onclick = e => { e.stopPropagation(); $('menu').classList.toggle('hide'); };
 document.addEventListener('click', e => { if (!$('menu').contains(e.target)) $('menu').classList.add('hide'); });
 
@@ -574,6 +605,101 @@ $('fSave').onclick = async () => {
     if (uploaded.length) sb.storage.from(BUCKET).remove(uploaded);
     err.textContent = (e && e.message) || 'Could not save. Try again.';
   } finally { btn.disabled = false; btn.textContent = 'Save'; }
+};
+
+
+/* ---------- CARD RENDERING (CR80 portrait, 324 x 514 design units) ---------- */
+const CLOGO = { CMC: { w: 126 }, TSL: { w: 150 } };
+const IC = { p: 'M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z', m: 'M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z', a: 'M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z' };
+const SIL = '<svg viewBox="0 0 100 100" width="100%" height="100%"><rect width="100" height="100" fill="#e6e6ec"/><circle cx="50" cy="40" r="17" fill="#b4b4c0"/><path d="M14 100c0-24 16-36 36-36s36 12 36 36z" fill="#b4b4c0"/></svg>';
+const cardLogo = (c, w, extra = '') => LOGOS[c.code] ? `<img src="${LOGOS[c.code]}" alt="${esc(c.name)}" style="width:${w}px;display:block;${extra}">` : `<div style="font-weight:800;font-size:22px;color:${c.brand_color}">${esc(c.name)}</div>`;
+const strips = c => `<svg style="position:absolute;inset:0" viewBox="0 0 324 514" width="324" height="514"><polygon points="0,498 324,482 324,514 0,514" fill="${c.brand_color}"/><polygon points="0,490 324,474 324,482 0,498" fill="${c.accent_color}"/></svg>`;
+const sigImg = (url, h) => url ? `<img src="${url}" alt="" style="max-height:${h}px;max-width:100%;display:block;margin:0 auto">` : '';
+
+function qrSvg(text, px){
+  try {
+    const q = qrcode(0, 'L'); q.addData(text); q.make();
+    const n = q.getModuleCount(); let d = '';
+    for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (q.isDark(r, k)) d += `M${k} ${r}h1v1h-1z`;
+    return `<svg viewBox="0 0 ${n} ${n}" width="${px}" height="${px}" shape-rendering="crispEdges"><path d="${d}" fill="#111"/></svg>`;
+  } catch (e) { return `<div style="width:${px}px;height:${px}px;background:#eee"></div>`; }
+}
+function cardFront(st, c){
+  const photo = st.photo_path && URLC[st.photo_path] ? `<img src="${URLC[st.photo_path].url}" alt="" style="width:100%;height:100%;object-fit:cover;display:block">` : SIL;
+  const sig = st.signature_path && URLC[st.signature_path] ? URLC[st.signature_path].url : '';
+  const off = (S.offices.find(o => o.id === st.office_id) || {}).name || '';
+  const joined = st.joined_on ? new Date(st.joined_on + 'T00:00:00').toLocaleDateString('en-GB', { month: 'short', year: 'numeric' }) : '';
+  const name = st.full_name.toUpperCase(), nl = name.length;
+  const nfs = nl <= 16 ? 24 : nl <= 20 ? 21 : nl <= 24 ? 18 : nl <= 30 ? 15 : 13;
+  const tfs = st.title.length <= 26 ? 15 : 13;
+  const row = (a, b) => b ? `<div style="display:flex;font-size:13px;line-height:1.55"><div style="width:62px;font-weight:600;color:${c.brand_color}">${a}</div><div>: ${esc(b)}</div></div>` : '';
+  return `<div class="card" style="background:${esc(c.tint_color)}">${strips(c)}
+  ${cardLogo(c, (CLOGO[c.code] || { w: 160 }).w, 'position:absolute;top:12px;left:50%;transform:translateX(-50%)')}
+  <div style="position:absolute;left:50%;top:86px;transform:translateX(-50%)"><div style="width:192px;height:192px;border-radius:18px;border:6px solid #fff;box-shadow:0 0 0 3px ${esc(c.accent_color)},0 6px 16px rgba(0,0,0,.25);box-sizing:border-box;overflow:hidden">${photo}</div></div>
+  <div style="position:absolute;left:0;right:0;top:290px;text-align:center;padding:0 16px"><div style="font-size:${nfs}px;font-weight:800;letter-spacing:.02em;white-space:nowrap">${esc(name)}</div><div style="font-size:${tfs}px;font-weight:600;color:${c.brand_color};margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(st.title)}</div></div>
+  <div style="position:absolute;left:62px;top:352px">${row('ID No', st.staff_no)}${row('Office', off)}${row('Joined', joined)}</div>
+  <div style="position:absolute;left:50%;bottom:36px;transform:translateX(-50%);width:180px;text-align:center"><div style="height:44px;display:flex;align-items:flex-end;justify-content:center">${sigImg(sig, 44)}</div><div style="border-top:1.5px solid #1a1a1a;padding-top:3px;font-size:11.5px;color:#555">Staff signature</div></div>
+  </div>`;
+}
+function cardBack(st, c){
+  const dsig = c.director_signature_path && URLC[c.director_signature_path] ? URLC[c.director_signature_path].url : '';
+  const url = location.origin + '/verify?t=' + st.verify_token;
+  const ct = (k, t) => t ? `<div style="display:flex;align-items:center;gap:10px;margin-top:7px"><div style="width:22px;height:22px;border-radius:50%;background:${c.brand_color};display:flex;align-items:center;justify-content:center;flex:none"><svg viewBox="0 0 24 24" width="12" height="12"><path d="${IC[k]}" fill="#fff"/></svg></div><div style="font-size:12.5px;line-height:1.35;color:#222;min-width:0">${esc(t)}</div></div>` : '';
+  return `<div class="card" style="background:#fff">${strips(c)}
+  <div style="position:absolute;left:22px;right:22px;top:22px;bottom:48px;display:flex;flex-direction:column;justify-content:space-between;text-align:center">
+   <div><div style="font-size:12px;font-weight:800;letter-spacing:.1em;color:${c.brand_color}">THIS IS TO CERTIFY THAT</div><div style="font-size:12.5px;line-height:1.45;color:#333;margin-top:5px">the holder of this identity card, whose photograph, name and signature appear on it, is a staff of:</div></div>
+   <div style="display:flex;justify-content:center">${cardLogo(c, 170)}</div>
+   <div style="display:flex;justify-content:space-between;align-items:flex-end">
+     <div style="text-align:center"><div style="padding:6px;border:2px solid ${c.brand_color};border-radius:10px;background:#fff;display:inline-block;line-height:0">${qrSvg(url, 100)}</div><div style="font-size:12px;font-weight:600;margin-top:5px">Scan to verify</div></div>
+     <div style="text-align:center;width:150px"><div style="height:48px;display:flex;align-items:flex-end;justify-content:center">${sigImg(dsig, 48)}</div><div style="border-top:1.5px solid #1a1a1a;padding-top:3px;font-size:12.5px;font-weight:600">Authorised Signature</div></div>
+   </div>
+   <div style="text-align:left;border-top:1px solid #dcc9d4;padding-top:2px">${ct('p', c.phone)}${ct('m', c.email)}${ct('a', c.address)}</div>
+  </div></div>`;
+}
+
+/* ---------- CARD VIEWER ---------- */
+let VS = { st: null, side: 'front' };
+function setSide(side){
+  VS.side = side; const f = $('flipper'); if (f) f.classList.toggle('flip', side === 'back');
+  $('vSeg').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.s === side));
+}
+async function openCard(st){
+  if (!st || !S.current) return;
+  const c = S.current; VS.st = st;
+  $('vTitle').textContent = st.full_name;
+  $('stage').innerHTML = '<div class="spin"></div>';
+  $('view').classList.remove('hide'); document.body.style.overflow = 'hidden';
+  await signed([st.photo_path, st.signature_path, c.director_signature_path]);
+  if (VS.st !== st) return;
+  const availH = window.innerHeight - 270;
+  const W = Math.max(220, Math.min(window.innerWidth - 40, 380, availH * 324 / 514)), k = W / 324;
+  $('stage').innerHTML = `<div style="width:${W}px;height:${Math.round(514 * k)}px"><div class="zoom" style="transform:scale(${k})"><div class="flipper" id="flipper"><div class="face">${cardFront(st, c)}</div><div class="face bk">${cardBack(st, c)}</div></div></div></div>`;
+  $('flipper').onclick = () => setSide(VS.side === 'front' ? 'back' : 'front');
+  setSide('front');
+}
+function closeCard(){ $('view').classList.add('hide'); document.body.style.overflow = ''; VS.st = null; }
+$('vClose').onclick = closeCard;
+$('vEdit').onclick = () => { const st = VS.st; closeCard(); openForm(st); };
+$('vSeg').onclick = e => { const b = e.target.closest('button'); if (b) setSide(b.dataset.s); };
+$('vPrint').onclick = () => toast('Printing comes in the next step');
+
+/* ---------- DIRECTOR SIGNATURE (per company) ---------- */
+$('dirSig').onclick = () => { $('menu').classList.add('hide'); if (!S.current) return toast('Choose a company first'); $('dFile').value = ''; $('dFile').click(); };
+$('dFile').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    toast('Processing…');
+    const sig = await processSignature(f), c = S.current;
+    const path = c.id + '/director/sig-' + Date.now() + '.png';
+    const up = await sb.storage.from(BUCKET).upload(path, sig.blob, { contentType: 'image/png', upsert: true });
+    if (up.error) throw up.error;
+    const old = c.director_signature_path;
+    const r = await sb.from('companies').update({ director_signature_path: path }).eq('id', c.id).select('*').single();
+    if (r.error) { sb.storage.from(BUCKET).remove([path]); throw r.error; }
+    S.companies = S.companies.map(x => x.id === r.data.id ? r.data : x); S.current = r.data;
+    if (old) sb.storage.from(BUCKET).remove([old]);
+    toast('Director signature saved');
+  } catch (err) { toast((err && err.message) || 'Could not save'); }
 };
 
 
