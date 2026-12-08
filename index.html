@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Staff ID Cards</title>
+<style>
+  :root{--bg:#f6f4f8;--card:#fff;--ink:#1d1a22;--mut:#6b6573;--brand:#7617AF;--err:#c0262d}
+  @media (prefers-color-scheme:dark){:root{--bg:#141217;--card:#1e1b23;--ink:#f2eff6;--mut:#a39cad}}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;display:grid;place-items:center;padding:16px}
+  .box{width:100%;max-width:380px;background:var(--card);border-radius:18px;padding:24px;box-shadow:0 8px 30px #0001}
+  h1{font-size:22px;margin:0 0 4px}.sub{color:var(--mut);margin:0 0 18px;font-size:14px}
+  label{display:block;font-size:13px;margin:12px 0 4px;color:var(--mut)}
+  input{width:100%;padding:12px;border:1px solid #8884;border-radius:10px;font-size:16px;background:transparent;color:inherit}
+  button{width:100%;margin-top:18px;padding:13px;border:0;border-radius:10px;background:var(--brand);color:#fff;font-size:16px;font-weight:600}
+  button.ghost{background:transparent;color:var(--brand);border:1px solid var(--brand);margin-top:10px}
+  .err{color:var(--err);font-size:14px;margin-top:12px;min-height:18px}
+  .pill{display:inline-block;padding:3px 10px;border-radius:99px;background:#7617AF22;color:var(--brand);font-size:12px;font-weight:600}
+  ul{padding-left:18px}.hide{display:none}
+</style>
+</head>
+<body>
+<div class="box">
+  <section id="login">
+    <h1>Staff ID Cards</h1>
+    <p class="sub">Sign in to continue</p>
+    <label for="email">Email</label>
+    <input id="email" type="email" autocomplete="username">
+    <label for="pw">Password</label>
+    <input id="pw" type="password" autocomplete="current-password">
+    <button id="go">Sign in</button>
+    <div class="err" id="err"></div>
+  </section>
+
+  <section id="home" class="hide">
+    <h1 id="hello"></h1>
+    <p class="sub"><span class="pill" id="role"></span></p>
+    <p style="margin:0 0 6px;font-size:14px;color:var(--mut)">Companies you can use</p>
+    <ul id="cos"></ul>
+    <button class="ghost" id="out">Sign out</button>
+  </section>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const sb = supabase.createClient(APP_CONFIG.SUPABASE_URL, APP_CONFIG.SUPABASE_KEY);
+
+async function show() {
+  const { data: { session } } = await sb.auth.getSession();
+  $('login').classList.toggle('hide', !!session);
+  $('home').classList.toggle('hide', !session);
+  if (!session) return;
+  const { data: me, error } = await sb.from('profiles').select('full_name,role,active').eq('id', session.user.id).single();
+  if (error || !me || !me.active) { await sb.auth.signOut(); $('err').textContent = 'Account not active.'; return show(); }
+  const h = new Date().getHours();
+  $('hello').textContent = (h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening') + (me.full_name ? ', ' + me.full_name : '');
+  $('role').textContent = me.role.toUpperCase();
+  const { data: cos } = await sb.from('companies').select('code,name').order('code');
+  $('cos').innerHTML = (cos && cos.length ? cos : []).map(c => `<li>${c.name} (${c.code})</li>`).join('') || '<li>None assigned yet. Ask the admin.</li>';
+}
+
+$('go').onclick = async () => {
+  $('err').textContent = '';
+  const { error } = await sb.auth.signInWithPassword({ email: $('email').value.trim(), password: $('pw').value });
+  if (error) $('err').textContent = error.message; else show();
+};
+$('out').onclick = async () => { await sb.auth.signOut(); show(); };
+show();
+</script>
+</body>
+</html>
