@@ -54,7 +54,7 @@ async function show() {
   $('home').classList.toggle('hide', !session);
   if (!session) return;
   const { data: me, error } = await sb.from('profiles').select('full_name,role,active').eq('id', session.user.id).single();
-  if (error || !me || !me.active) { await sb.auth.signOut(); $('err').textContent = 'Account not active.'; return show(); }
+  if (error || !me || !me.active) { const why = error ? error.message : (!me ? 'no profile row' : 'inactive'); await sb.auth.signOut(); $('err').textContent = 'Cannot load account (' + why + ').'; $('login').classList.remove('hide'); $('home').classList.add('hide'); return; }
   const h = new Date().getHours();
   $('hello').textContent = (h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening') + (me.full_name ? ', ' + me.full_name : '');
   $('role').textContent = me.role.toUpperCase();
