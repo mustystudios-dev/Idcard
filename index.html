@@ -95,6 +95,44 @@ main{max-width:760px;margin:0 auto;padding:16px 16px calc(110px + env(safe-area-
 .fab{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));height:56px;padding:0 22px 0 18px;border:0;border-radius:18px;background:var(--brand);color:#fff;font-weight:700;font-size:16px;display:flex;align-items:center;gap:8px;box-shadow:0 14px 30px color-mix(in srgb,var(--brand) 50%,transparent);transition:background .4s;z-index:15}
 .fab:active{transform:scale(.97)}
 
+
+/* ============ STAFF FORM ============ */
+.full{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;flex-direction:column;animation:up .32s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.fh{display:flex;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;background:#fff;border-bottom:1px solid var(--line)}
+.fh b{font-size:18px;font-weight:800;flex:1}
+.x{width:42px;height:42px;border-radius:12px;border:0;background:var(--bg);display:grid;place-items:center;color:var(--ink)}
+.fscroll{flex:1;overflow:auto;padding:20px 16px 24px}
+.fwrap{max-width:460px;margin:0 auto}
+.pbtn{display:block;margin:0 auto 22px;width:168px;height:168px;border-radius:30px;border:2px dashed color-mix(in srgb,var(--brand) 45%,#fff);background:var(--tint);color:var(--brand);overflow:hidden;position:relative;padding:0;font-weight:700;font-size:14px;transition:background .4s}
+.pbtn .pe{display:flex;flex-direction:column;align-items:center;gap:8px}
+.pbtn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pbtn .chg{position:absolute;left:8px;right:8px;bottom:8px;background:#16121ccc;color:#fff;border-radius:12px;padding:6px;font-size:12px}
+.pbtn.has{border-style:solid;border-width:3px;border-color:var(--brand)}
+.fwrap .field input,.fwrap .field select{width:100%;height:54px;border:1.5px solid var(--line);border-radius:14px;padding:18px 16px 0;font:500 16px Inter,sans-serif;color:var(--ink);background:#fff;outline:none;appearance:none;-webkit-appearance:none}
+.fwrap .field input:focus,.fwrap .field select:focus{border-color:var(--brand)}
+.fwrap .field input:focus+label,.fwrap .field input:not(:placeholder-shown)+label,.field.up label{top:8px;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--brand)}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:#ebe7f0;border-radius:14px;padding:4px;margin-bottom:12px}
+.seg button{height:42px;border:0;border-radius:11px;background:none;font-weight:700;color:var(--mut)}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px #0002}
+.sig{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:12px}
+.sig .sp{width:110px;height:52px;border-radius:10px;background:repeating-conic-gradient(#f1eef5 0 25%,#fff 0 50%) 0 0/14px 14px;display:grid;place-items:center;flex:none;overflow:hidden}
+.sig .sp img{max-width:100%;max-height:100%}
+.sig b{font-size:15px;flex:1}
+.sig button{border:0;background:var(--tint);color:var(--brand);font-weight:700;border-radius:10px;height:38px;padding:0 14px}
+.sig .rm{background:#fdecee;color:#c0262d;padding:0 10px}
+.fbar{padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}
+.fbar .primary,.crop .primary{background:var(--brand);box-shadow:0 10px 24px color-mix(in srgb,var(--brand) 40%,transparent);margin:0}
+.crop{display:flex;flex-direction:column;align-items:center;gap:18px}
+.crop canvas{border-radius:24px;touch-action:none;box-shadow:0 14px 40px #0003;background:#ddd;cursor:grab}
+.crop input[type=range]{width:100%;max-width:340px;accent-color:var(--brand);height:32px}
+.crop .two{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;width:100%;max-width:340px}
+.crop .ghost{height:54px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font-weight:700;color:var(--ink)}
+.row{cursor:pointer}
+.row:active{transform:scale(.985)}
+.av{overflow:hidden}
+.av img{width:100%;height:100%;object-fit:cover;display:block}
+
 /* ============ WELCOME ============ */
 .overlay{position:fixed;inset:0;z-index:50;background:linear-gradient(170deg,#1b0b29,#3a0f5a 60%,#4a1636);overflow:auto;display:flex;animation:fade .3s}
 @keyframes fade{from{opacity:0}}
@@ -175,6 +213,42 @@ main{max-width:760px;margin:0 auto;padding:16px 16px calc(110px + env(safe-area-
   </button>
 </div>
 
+
+<!-- STAFF FORM -->
+<div id="form" class="full hide">
+  <div class="fh">
+    <button class="x" id="fClose" aria-label="Close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <b id="fTitle">Add staff</b>
+  </div>
+  <div class="fscroll"><div class="fwrap">
+    <div id="fMain">
+      <button class="pbtn" id="pBtn" type="button">
+        <div class="pe" id="pEmpty"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a2 2 0 0 1 2-2h1.5l1.2-2h6.6l1.2 2H18a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg>Add photo</div>
+        <img id="pImg" class="hide" alt=""><span class="chg hide" id="pChg">Change photo</span>
+      </button>
+      <div class="field"><input id="fName" placeholder=" " autocomplete="off"><label for="fName">Full name</label></div>
+      <div class="field"><input id="fTitleIn" placeholder=" " list="titles" autocomplete="off"><label for="fTitleIn">Job title</label></div>
+      <datalist id="titles"></datalist>
+      <div class="field up hide" id="officeF"><select id="fOffice"></select><label for="fOffice">Office</label></div>
+      <div class="field up"><input id="fJoined" type="date"><label for="fJoined">Joined</label></div>
+      <div class="sig">
+        <div class="sp" id="sigPrev"></div><b>Signature</b>
+        <button id="sigBtn" type="button">Upload</button><button class="rm hide" id="sigRm" type="button">✕</button>
+      </div>
+      <div class="seg hide" id="seg"><button data-v="active" class="on">Active</button><button data-v="inactive">Inactive</button></div>
+      <div class="err" id="fErr"></div>
+    </div>
+    <div id="fCrop" class="crop hide">
+      <canvas id="cv"></canvas>
+      <input type="range" id="zoom" min="1" max="4" step="0.01" value="1">
+      <div class="two"><button class="ghost" id="cCancel">Cancel</button><button class="primary" id="cDone">Use photo</button></div>
+    </div>
+  </div></div>
+  <div class="fbar" id="fBar"><div class="fwrap"><button class="primary" id="fSave">Save</button></div></div>
+</div>
+<input type="file" id="pFile" accept="image/*" class="hide">
+<input type="file" id="sFile" accept="image/*" class="hide">
+
 <!-- WELCOME POPUP -->
 <div id="welcome" class="overlay hide">
   <div class="w">
@@ -192,7 +266,9 @@ main{max-width:760px;margin:0 auto;padding:16px 16px calc(110px + env(safe-area-
 const $ = id => document.getElementById(id);
 const sb = supabase.createClient(APP_CONFIG.SUPABASE_URL, APP_CONFIG.SUPABASE_KEY);
 const LOGOS = { CMC: 'logos/cmc-logo-transparent.svg', TSL: 'logos/tsl-logo.svg' };
-const S = { me: null, companies: [], staff: [], current: null };
+const STAFF_COLS = 'id,company_id,office_id,full_name,title,staff_no,status,created_at,photo_path,thumb_path,signature_path,joined_on';
+const BUCKET = 'staff-media';
+const S = { offices: [], me: null, companies: [], staff: [], current: null };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store = { get(k){ try{ return localStorage.getItem(k) }catch(e){ return null } }, set(k,v){ try{ localStorage.setItem(k,v) }catch(e){} } };
 const sstore = { get(k){ try{ return sessionStorage.getItem(k) }catch(e){ return null } }, set(k,v){ try{ sessionStorage.setItem(k,v) }catch(e){} } };
@@ -229,13 +305,14 @@ async function boot(){
   const [meR, coR, stR] = await Promise.all([
     sb.from('profiles').select('full_name,role,active').eq('id', session.user.id).single(),
     sb.from('companies').select('*').eq('active', true).order('code'),
-    sb.from('staff').select('id,company_id,full_name,title,staff_no,status,created_at').order('created_at', { ascending: false }).limit(5000)
+    sb.from('staff').select(STAFF_COLS).order('created_at', { ascending: false }).limit(5000)
   ]);
   if (meR.error || !meR.data || !meR.data.active) {
     await sb.auth.signOut(); view('login');
     $('err').textContent = 'Cannot load account' + (meR.error ? ' (' + meR.error.message + ')' : '');
     return;
   }
+  const offR = await sb.from('offices').select('id,code,name,active').eq('active', true).order('code'); S.offices = offR.data || [];
   S.me = meR.data; S.companies = coR.data || []; S.staff = stR.data || [];
   $('avatar').textContent = initials(S.me.full_name || session.user.email);
   $('mName').textContent = S.me.full_name || session.user.email;
@@ -296,21 +373,211 @@ function renderList(){
     $('list').innerHTML = `<div class="empty"><div class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><circle cx="12" cy="10" r="2.5"/><path d="M8 17c.8-2 2.2-3 4-3s3.2 1 4 3"/></svg></div><b>${q ? 'No match' : 'No staff yet'}</b></div>`;
     return;
   }
-  $('list').innerHTML = rows.map((s, i) => `<div class="row" style="animation-delay:${Math.min(i,10)*30}ms">
-    <div class="av">${esc(initials(s.full_name))}</div>
+  $('list').innerHTML = rows.map((s, i) => `<div class="row" data-id="${s.id}" style="animation-delay:${Math.min(i,10)*30}ms">
+    <div class="av" data-p="${esc(s.thumb_path || '')}">${esc(initials(s.full_name))}</div>
     <div class="t"><b>${esc(s.full_name)}</b><span>${esc(s.title)}</span></div>
     <div style="text-align:right"><div class="no mono">${esc(s.staff_no)}</div><span class="no"><i class="dot ${s.status === 'active' ? '' : 'off'}"></i>${s.status === 'active' ? 'Active' : 'Inactive'}</span></div>
   </div>`).join('');
+  hydrate();
 }
 
 $('q').oninput = renderList;
 $('hSwitch').onclick = openWelcome;
-$('add').onclick = () => toast('Add staff comes in the next step');
+$('add').onclick = () => openForm(null);
+$('list').onclick = e => { const r = e.target.closest('.row'); if (r) openForm(S.staff.find(x => x.id === r.dataset.id)); };
 $('avatar').onclick = e => { e.stopPropagation(); $('menu').classList.toggle('hide'); };
 document.addEventListener('click', e => { if (!$('menu').contains(e.target)) $('menu').classList.add('hide'); });
+
+/* ---------- SIGNED IMAGE URLS ---------- */
+const URLC = {};
+async function signed(paths){
+  const need = [...new Set(paths.filter(p => p && !(URLC[p] && URLC[p].exp > Date.now())))];
+  if (need.length) {
+    const { data } = await sb.storage.from(BUCKET).createSignedUrls(need, 3600);
+    (data || []).forEach(d => { if (d.signedUrl) URLC[d.path] = { url: d.signedUrl, exp: Date.now() + 3300e3 }; });
+  }
+}
+async function hydrate(){
+  const els = [...$('list').querySelectorAll('.av[data-p]')].filter(e => e.dataset.p);
+  await signed(els.map(e => e.dataset.p));
+  els.forEach(e => { const u = URLC[e.dataset.p]; if (u) e.innerHTML = `<img src="${u.url}" alt="">`; });
+}
+
+/* ---------- IMAGE HELPERS ---------- */
+const toBlob = (cv, type, q) => new Promise(r => cv.toBlob(r, type, q));
+async function jpegUnder(cv, maxBytes){
+  let q = 0.9, b = await toBlob(cv, 'image/jpeg', q);
+  while (b.size > maxBytes && q > 0.5) { q -= 0.08; b = await toBlob(cv, 'image/jpeg', q); }
+  return b;
+}
+const loadImg = file => new Promise((res, rej) => { const u = URL.createObjectURL(file), i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = u; });
+
+async function processSignature(file){
+  const img = await loadImg(file);
+  const sc = Math.min(1, 700 / img.naturalWidth);
+  const w = Math.round(img.naturalWidth * sc), h = Math.round(img.naturalHeight * sc);
+  const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+  const ctx = cv.getContext('2d', { willReadFrequently: true }); ctx.drawImage(img, 0, 0, w, h);
+  const d = ctx.getImageData(0, 0, w, h), p = d.data;
+  let x0 = w, y0 = h, x1 = 0, y1 = 0;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const i = (y * w + x) * 4, lum = 0.299 * p[i] + 0.587 * p[i+1] + 0.114 * p[i+2];
+    const a = Math.max(0, Math.min(1, (232 - lum) / 90));
+    p[i+3] = Math.round(a * p[i+3]);
+    if (a > 0.25) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  }
+  if (x1 <= x0 || y1 <= y0) throw new Error('No signature found in the image');
+  ctx.putImageData(d, 0, 0);
+  const pad = 6; x0 = Math.max(0, x0 - pad); y0 = Math.max(0, y0 - pad); x1 = Math.min(w - 1, x1 + pad); y1 = Math.min(h - 1, y1 + pad);
+  const out = document.createElement('canvas'); out.width = x1 - x0 + 1; out.height = y1 - y0 + 1;
+  out.getContext('2d').drawImage(cv, x0, y0, out.width, out.height, 0, 0, out.width, out.height);
+  const blob = await toBlob(out, 'image/png');
+  return { blob, url: URL.createObjectURL(blob) };
+}
+
+/* ---------- PHOTO CROP (drag, pinch, zoom, face auto-center) ---------- */
+const C = { img: null, V: 0, min: 1, z: 1, s: 1, x: 0, y: 0, dpr: 1 };
+const cv = $('cv'), cx = cv.getContext('2d');
+const clampC = () => {
+  const iw = C.img.naturalWidth * C.s, ih = C.img.naturalHeight * C.s;
+  C.x = Math.min(0, Math.max(C.V - iw, C.x)); C.y = Math.min(0, Math.max(C.V - ih, C.y));
+};
+function drawC(){
+  cx.setTransform(C.dpr, 0, 0, C.dpr, 0, 0);
+  cx.fillStyle = '#e8e4ee'; cx.fillRect(0, 0, C.V, C.V);
+  cx.drawImage(C.img, C.x, C.y, C.img.naturalWidth * C.s, C.img.naturalHeight * C.s);
+}
+function setZoom(z){
+  const ccx = (C.V / 2 - C.x) / C.s, ccy = (C.V / 2 - C.y) / C.s;
+  C.z = Math.max(1, Math.min(4, z)); C.s = C.min * C.z;
+  C.x = C.V / 2 - ccx * C.s; C.y = C.V / 2 - ccy * C.s; clampC(); drawC(); $('zoom').value = C.z;
+}
+async function openCrop(file){
+  let img;
+  try { img = await loadImg(file); } catch (e) { $('fErr').textContent = 'Could not read that image'; return; }
+  C.img = img; C.V = Math.min(window.innerWidth - 32, 340); C.dpr = Math.min(window.devicePixelRatio || 1, 2);
+  cv.width = cv.height = Math.round(C.V * C.dpr); cv.style.width = cv.style.height = C.V + 'px';
+  C.min = C.V / Math.min(img.naturalWidth, img.naturalHeight); C.z = 1;
+  let fx = img.naturalWidth / 2, fy = img.naturalHeight * 0.38;
+  try {
+    if ('FaceDetector' in window) {
+      const f = await new FaceDetector({ fastMode: true, maxDetectedFaces: 1 }).detect(img);
+      if (f[0]) { const b = f[0].boundingBox; fx = b.x + b.width / 2; fy = b.y + b.height / 2; C.z = Math.max(1, Math.min(3, (C.V * 0.45) / (b.width * C.min))); }
+    }
+  } catch (e) {}
+  C.s = C.min * C.z; C.x = C.V / 2 - fx * C.s; C.y = C.V / 2 - fy * C.s; clampC(); drawC(); $('zoom').value = C.z;
+  $('fMain').classList.add('hide'); $('fCrop').classList.remove('hide'); $('fBar').classList.add('hide'); $('fTitle').textContent = 'Adjust photo';
+}
+(() => {
+  const ptrs = new Map(); let pd = 0;
+  cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, e); pd = 0; });
+  cv.addEventListener('pointermove', e => {
+    if (!ptrs.has(e.pointerId)) return;
+    const prev = ptrs.get(e.pointerId);
+    if (ptrs.size === 1) { C.x += e.clientX - prev.clientX; C.y += e.clientY - prev.clientY; clampC(); drawC(); }
+    ptrs.set(e.pointerId, e);
+    if (ptrs.size === 2) {
+      const [a, b] = [...ptrs.values()], d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+      if (pd) setZoom(C.z * d / pd); pd = d;
+    }
+  });
+  const up = e => { ptrs.delete(e.pointerId); pd = 0; };
+  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+})();
+$('zoom').oninput = e => setZoom(parseFloat(e.target.value));
+function closeCrop(){ $('fCrop').classList.add('hide'); $('fMain').classList.remove('hide'); $('fBar').classList.remove('hide'); $('fTitle').textContent = F.staff ? 'Edit staff' : 'Add staff'; }
+$('cCancel').onclick = closeCrop;
+$('cDone').onclick = async () => {
+  const out = document.createElement('canvas'); out.width = out.height = 640;
+  const o = out.getContext('2d'); o.fillStyle = '#fff'; o.fillRect(0, 0, 640, 640);
+  o.drawImage(C.img, -C.x / C.s, -C.y / C.s, C.V / C.s, C.V / C.s, 0, 0, 640, 640);
+  const th = document.createElement('canvas'); th.width = th.height = 160; th.getContext('2d').drawImage(out, 0, 0, 160, 160);
+  F.photo = { blob: await jpegUnder(out, 90 * 1024), thumb: await jpegUnder(th, 18 * 1024) };
+  F.photo.url = URL.createObjectURL(F.photo.blob);
+  setPhotoUI(F.photo.url); closeCrop();
+};
+function setPhotoUI(url){
+  const has = !!url;
+  $('pImg').classList.toggle('hide', !has); $('pChg').classList.toggle('hide', !has); $('pEmpty').classList.toggle('hide', has);
+  $('pBtn').classList.toggle('has', has); if (has) $('pImg').src = url;
+}
+
+/* ---------- ADD / EDIT STAFF ---------- */
+const F = { staff: null, photo: null, sig: null, sigRemoved: false, status: 'active' };
+const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+function setSigUI(url){
+  $('sigPrev').innerHTML = url ? `<img src="${url}" alt="">` : '';
+  $('sigBtn').textContent = url ? 'Replace' : 'Upload';
+  $('sigRm').classList.toggle('hide', !url);
+}
+function setStatusUI(v){ F.status = v; $('seg').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === v)); }
+async function openForm(st){
+  if (!S.current) return;
+  Object.assign(F, { staff: st, photo: null, sig: null, sigRemoved: false });
+  $('fErr').textContent = ''; $('fTitle').textContent = st ? 'Edit staff' : 'Add staff';
+  $('fName').value = st ? st.full_name : ''; $('fTitleIn').value = st ? st.title : '';
+  $('fJoined').value = st && st.joined_on ? st.joined_on : today();
+  $('titles').innerHTML = [...new Set(S.staff.filter(s => s.company_id === S.current.id).map(s => s.title))].map(t => `<option value="${esc(t)}">`).join('');
+  $('officeF').classList.toggle('hide', S.offices.length < 2);
+  $('fOffice').innerHTML = S.offices.map(o => `<option value="${o.id}">${esc(o.name)}</option>`).join('');
+  if (st) $('fOffice').value = st.office_id; $('fOffice').disabled = !!st;
+  $('seg').classList.toggle('hide', !st); setStatusUI(st ? st.status : 'active');
+  setPhotoUI(null); setSigUI(null);
+  $('fCrop').classList.add('hide'); $('fMain').classList.remove('hide'); $('fBar').classList.remove('hide');
+  $('form').classList.remove('hide'); document.body.style.overflow = 'hidden';
+  if (st) {
+    await signed([st.photo_path, st.signature_path]);
+    if (st.photo_path && URLC[st.photo_path] && F.staff === st) setPhotoUI(URLC[st.photo_path].url);
+    if (st.signature_path && URLC[st.signature_path] && F.staff === st) setSigUI(URLC[st.signature_path].url);
+  }
+}
+function closeForm(){ $('form').classList.add('hide'); document.body.style.overflow = ''; }
+$('fClose').onclick = closeForm;
+$('pBtn').onclick = () => { $('pFile').value = ''; $('pFile').click(); };
+$('pFile').onchange = e => { const f = e.target.files[0]; if (f) openCrop(f); };
+$('sigBtn').onclick = () => { $('sFile').value = ''; $('sFile').click(); };
+$('sFile').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return; $('fErr').textContent = '';
+  try { F.sig = await processSignature(f); F.sigRemoved = false; setSigUI(F.sig.url); }
+  catch (err) { $('fErr').textContent = err.message || 'Could not read that signature'; }
+};
+$('sigRm').onclick = () => { F.sig = null; F.sigRemoved = true; setSigUI(null); };
+$('seg').onclick = e => { const b = e.target.closest('button'); if (b) setStatusUI(b.dataset.v); };
+
+$('fSave').onclick = async () => {
+  const c = S.current, st = F.staff, err = $('fErr'); err.textContent = '';
+  const name = $('fName').value.trim().replace(/\s+/g, ' '), title = $('fTitleIn').value.trim();
+  if (!name) return err.textContent = 'Enter the full name';
+  if (!title) return err.textContent = 'Enter the job title';
+  if (!st && !F.photo) return err.textContent = 'Add a photo';
+  const btn = $('fSave'); btn.disabled = true; btn.textContent = 'Saving…';
+  const id = st ? st.id : crypto.randomUUID(), base = c.id + '/' + id, stamp = Date.now(), uploaded = [];
+  const up = async (n, blob, ct) => { const path = base + '/' + n; const { error } = await sb.storage.from(BUCKET).upload(path, blob, { contentType: ct, upsert: true }); if (error) throw error; uploaded.push(path); return path; };
+  try {
+    const patch = { full_name: name, title, joined_on: $('fJoined').value || null };
+    const old = [];
+    if (F.photo) { if (st && st.photo_path) old.push(st.photo_path, st.thumb_path); patch.photo_path = await up('photo-' + stamp + '.jpg', F.photo.blob, 'image/jpeg'); patch.thumb_path = await up('thumb-' + stamp + '.jpg', F.photo.thumb, 'image/jpeg'); }
+    if (F.sig) { if (st && st.signature_path) old.push(st.signature_path); patch.signature_path = await up('sig-' + stamp + '.png', F.sig.blob, 'image/png'); }
+    else if (F.sigRemoved && st && st.signature_path) { old.push(st.signature_path); patch.signature_path = null; }
+    let row;
+    if (st) {
+      patch.status = F.status;
+      const r = await sb.from('staff').update(patch).eq('id', id).select(STAFF_COLS).single();
+      if (r.error) throw r.error; row = r.data; S.staff = S.staff.map(x => x.id === id ? row : x);
+    } else {
+      const r = await sb.from('staff').insert({ id, company_id: c.id, office_id: $('fOffice').value || S.offices[0].id, ...patch }).select(STAFF_COLS).single();
+      if (r.error) throw r.error; row = r.data; S.staff.unshift(row);
+    }
+    const dead = old.filter(Boolean); if (dead.length) sb.storage.from(BUCKET).remove(dead);
+    closeForm(); renderList(); toast(st ? 'Saved' : 'Added ' + row.staff_no);
+  } catch (e) {
+    if (uploaded.length) sb.storage.from(BUCKET).remove(uploaded);
+    err.textContent = (e && e.message) || 'Could not save. Try again.';
+  } finally { btn.disabled = false; btn.textContent = 'Save'; }
+};
+
 
 boot();
 </script>
 </body>
 </html>
-
