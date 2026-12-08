@@ -2,73 +2,314 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7617AF" id="themeColor">
 <title>Staff ID Cards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#f6f4f8;--card:#fff;--ink:#1d1a22;--mut:#6b6573;--brand:#7617AF;--err:#c0262d}
-  @media (prefers-color-scheme:dark){:root{--bg:#141217;--card:#1e1b23;--ink:#f2eff6;--mut:#a39cad}}
-  *{box-sizing:border-box}
-  body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;display:grid;place-items:center;padding:16px}
-  .box{width:100%;max-width:380px;background:var(--card);border-radius:18px;padding:24px;box-shadow:0 8px 30px #0001}
-  h1{font-size:22px;margin:0 0 4px}.sub{color:var(--mut);margin:0 0 18px;font-size:14px}
-  label{display:block;font-size:13px;margin:12px 0 4px;color:var(--mut)}
-  input{width:100%;padding:12px;border:1px solid #8884;border-radius:10px;font-size:16px;background:transparent;color:inherit}
-  button{width:100%;margin-top:18px;padding:13px;border:0;border-radius:10px;background:var(--brand);color:#fff;font-size:16px;font-weight:600}
-  button.ghost{background:transparent;color:var(--brand);border:1px solid var(--brand);margin-top:10px}
-  .err{color:var(--err);font-size:14px;margin-top:12px;min-height:18px}
-  .pill{display:inline-block;padding:3px 10px;border-radius:99px;background:#7617AF22;color:var(--brand);font-size:12px;font-weight:600}
-  ul{padding-left:18px}.hide{display:none}
+:root{
+  --brand:#7617AF; --accent:#00A650; --tint:#F3EAF9;
+  --ink:#16121c; --mut:#6e677a; --line:#e9e5ef; --bg:#f6f4f9; --card:#fff;
+  --r:20px; color-scheme:light;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);transition:background .4s}
+.hide{display:none!important}
+button{font:inherit;cursor:pointer}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+
+/* ============ LOGIN ============ */
+#login{min-height:100%;display:flex;flex-direction:column;background:linear-gradient(160deg,#7617AF 0%,#4b0f72 55%,#7A3664 120%);position:relative;overflow:hidden}
+#login::before,#login::after{content:"";position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;pointer-events:none}
+#login::before{width:320px;height:320px;background:#00A650;top:-120px;right:-110px;opacity:.35}
+#login::after{width:300px;height:300px;background:#c457ff;bottom:30%;left:-140px;opacity:.35}
+.hero{flex:1;display:grid;place-items:center;padding:calc(28px + env(safe-area-inset-top)) 24px 8px;min-height:300px;position:relative;z-index:1}
+.stack{position:relative;width:170px;height:250px}
+.mini{position:absolute;inset:0;border-radius:18px;background:#fff;box-shadow:0 24px 50px #0005;overflow:hidden;padding:18px 16px}
+.mini.b{transform:rotate(9deg) translate(26px,6px);background:#f3eaf9;opacity:.9}
+.mini.a{transform:rotate(-6deg);animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:rotate(-4deg) translateY(-8px)}}
+.mini .logo{width:54px;height:8px;border-radius:4px;background:#7617AF;margin-bottom:14px}
+.mini .ph{width:84px;height:84px;border-radius:20px;background:linear-gradient(135deg,#d9b8ee,#a76cd0);margin:0 auto 14px;border:4px solid #fff;box-shadow:0 0 0 3px #00A650}
+.mini i{display:block;height:9px;border-radius:5px;background:#e4dbea;margin:8px auto 0;width:75%}
+.mini i.s{width:48%;background:#efe9f3;height:7px}
+.mini .strip{position:absolute;left:-10px;right:-10px;bottom:-14px;height:44px;background:linear-gradient(100deg,#7617AF,#00A650);transform:skewY(-8deg)}
+.sheet{position:relative;z-index:1;background:#fff;border-radius:30px 30px 0 0;padding:28px 24px calc(28px + env(safe-area-inset-bottom));box-shadow:0 -20px 60px #0003}
+.sheet-in{max-width:400px;margin:0 auto}
+.sheet h1{font-size:26px;font-weight:800;letter-spacing:-.02em;margin:0 0 20px}
+.field{position:relative;margin-bottom:12px}
+.field input{width:100%;height:54px;border:1.5px solid var(--line);border-radius:14px;padding:18px 16px 0;font:500 16px Inter,sans-serif;color:var(--ink);background:#faf9fc;outline:none;transition:border .2s,background .2s}
+.field input:focus{border-color:#7617AF;background:#fff}
+.field label{position:absolute;left:16px;top:17px;font-size:15px;color:var(--mut);pointer-events:none;transition:all .15s}
+.field input:focus+label,.field input:not(:placeholder-shown)+label{top:8px;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#7617AF}
+.eye{position:absolute;right:6px;top:7px;width:40px;height:40px;border:0;background:none;border-radius:10px;display:grid;place-items:center;color:var(--mut)}
+.primary{width:100%;height:54px;margin-top:6px;border:0;border-radius:14px;background:linear-gradient(100deg,#7617AF,#5d1190);color:#fff;font-weight:700;font-size:16px;box-shadow:0 10px 24px #7617AF55;transition:transform .1s,opacity .2s}
+.primary:active{transform:scale(.98)}.primary[disabled]{opacity:.65}
+.err{color:#c0262d;font-size:14px;font-weight:500;min-height:20px;margin-top:12px}
+@media (min-width:860px){
+  #login{flex-direction:row}
+  .hero{flex:1.1}.stack{transform:scale(1.35)}
+  .sheet{flex:1;max-width:520px;border-radius:0;display:grid;align-items:center;box-shadow:-30px 0 80px #0003}
+}
+
+/* ============ APP SHELL ============ */
+header{position:sticky;top:0;z-index:20;background:#ffffffee;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;align-items:center;gap:10px}
+.plate{background:#fff;border:1px solid var(--line);border-radius:12px;display:grid;place-items:center;padding:4px 8px;height:42px}
+.plate img{height:100%;max-width:70px;object-fit:contain;display:block}
+.switch{flex:1;min-width:0;display:flex;align-items:center;gap:6px;border:0;background:var(--tint);color:var(--brand);padding:0 14px;height:42px;border-radius:12px;font-weight:700;font-size:15px;text-align:left;transition:background .4s,color .4s}
+.switch span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.avatar{width:42px;height:42px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-weight:700;font-size:14px}
+.menu{position:absolute;right:16px;top:calc(60px + env(safe-area-inset-top));background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 50px #0003;padding:14px;min-width:210px;z-index:30}
+.menu b{display:block;font-size:15px}
+.pill{display:inline-block;margin:6px 0 12px;padding:3px 10px;border-radius:99px;background:var(--tint);color:var(--brand);font-size:11px;font-weight:700;letter-spacing:.06em}
+.menu button{width:100%;height:42px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-weight:600;color:#c0262d}
+main{max-width:760px;margin:0 auto;padding:16px 16px calc(110px + env(safe-area-inset-bottom))}
+.cover{position:relative;overflow:hidden;border-radius:26px;padding:22px;color:#fff;background:linear-gradient(135deg,var(--brand),color-mix(in srgb,var(--brand) 55%,var(--accent)));transition:background .5s;box-shadow:0 18px 40px color-mix(in srgb,var(--brand) 40%,transparent)}
+.cover::after{content:"";position:absolute;right:-50px;top:-50px;width:200px;height:200px;border-radius:50%;background:#ffffff1c}
+.cover::before{content:"";position:absolute;right:30px;bottom:-70px;width:150px;height:150px;border-radius:50%;background:#ffffff14}
+.cover h2{margin:0;font-size:20px;font-weight:800;letter-spacing:-.01em;position:relative}
+.cover small{opacity:.8;font-weight:500;position:relative}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px;position:relative;z-index:1}
+.stat{background:#ffffff26;border:1px solid #ffffff30;border-radius:16px;padding:12px}
+.stat b{display:block;font-size:26px;font-weight:800;line-height:1}
+.stat span{font-size:12px;opacity:.85;font-weight:500}
+.bar{display:flex;gap:10px;margin:20px 0 12px}
+.search{flex:1;height:48px;border:1.5px solid var(--line);border-radius:14px;padding:0 14px 0 42px;font:500 16px Inter,sans-serif;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%236e677a' stroke-width='2' stroke-linecap='round' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") 14px center no-repeat;outline:none}
+.search:focus{border-color:var(--brand)}
+.list{display:grid;gap:10px}
+.row{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px;animation:rise .35s both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+.av{width:48px;height:48px;border-radius:14px;background:var(--tint);color:var(--brand);display:grid;place-items:center;font-weight:800;flex:none}
+.row .t{flex:1;min-width:0}
+.row .t b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .t span{font-size:13px;color:var(--mut)}
+.row .no{font-size:12px;color:var(--mut)}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:6px;background:#1fb25a}
+.dot.off{background:#b6b0bf}
+.empty{text-align:center;padding:44px 20px;background:#fff;border:1.5px dashed #d9d3e2;border-radius:22px}
+.empty .ic{width:64px;height:64px;border-radius:20px;background:var(--tint);color:var(--brand);display:grid;place-items:center;margin:0 auto 14px}
+.empty b{font-size:17px}
+.fab{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));height:56px;padding:0 22px 0 18px;border:0;border-radius:18px;background:var(--brand);color:#fff;font-weight:700;font-size:16px;display:flex;align-items:center;gap:8px;box-shadow:0 14px 30px color-mix(in srgb,var(--brand) 50%,transparent);transition:background .4s;z-index:15}
+.fab:active{transform:scale(.97)}
+
+/* ============ WELCOME ============ */
+.overlay{position:fixed;inset:0;z-index:50;background:linear-gradient(170deg,#1b0b29,#3a0f5a 60%,#4a1636);overflow:auto;display:flex;animation:fade .3s}
+@keyframes fade{from{opacity:0}}
+.w{margin:auto;width:100%;max-width:460px;padding:calc(36px + env(safe-area-inset-top)) 22px calc(36px + env(safe-area-inset-bottom))}
+.w h1{color:#fff;font-size:32px;line-height:1.1;font-weight:800;letter-spacing:-.025em;margin:0 0 6px}
+.w p{color:#ffffffaa;margin:0 0 26px;font-weight:500}
+.tiles{display:grid;gap:14px}
+.tile{position:relative;text-align:left;border:0;border-radius:24px;padding:18px;background:#fff;display:flex;align-items:center;gap:16px;overflow:hidden;animation:rise .45s both;transition:transform .15s}
+.tile:nth-child(2){animation-delay:.08s}.tile:nth-child(3){animation-delay:.16s}
+.tile:active{transform:scale(.98)}
+.tile::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:var(--c)}
+.tile .lg{flex:none;width:96px;height:64px;display:grid;place-items:center;background:#fff;border-radius:14px;border:1px solid var(--line);padding:6px}
+.tile .lg img{max-width:100%;max-height:100%;object-fit:contain}
+.tile .tx{flex:1;min-width:0}
+.tile .tx b{display:block;font-size:17px;font-weight:700;color:var(--ink)}
+.tile .tx span{font-size:13px;color:var(--mut);font-weight:500}
+.tile .go{color:var(--c);flex:none}
+.last{position:absolute;right:14px;top:10px;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
+#toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:#16121cf2;color:#fff;padding:12px 18px;border-radius:14px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:all .25s;z-index:80}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.boot{position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);z-index:90}
+.spin{width:34px;height:34px;border:3.5px solid #e4dbea;border-top-color:#7617AF;border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
-<div class="box">
-  <section id="login">
-    <h1>Staff ID Cards</h1>
-    <p class="sub">Sign in to continue</p>
-    <label for="email">Email</label>
-    <input id="email" type="email" autocomplete="username">
-    <label for="pw">Password</label>
-    <input id="pw" type="password" autocomplete="current-password">
-    <button id="go">Sign in</button>
-    <div class="err" id="err"></div>
-  </section>
 
-  <section id="home" class="hide">
-    <h1 id="hello"></h1>
-    <p class="sub"><span class="pill" id="role"></span></p>
-    <p style="margin:0 0 6px;font-size:14px;color:var(--mut)">Companies you can use</p>
-    <ul id="cos"></ul>
-    <button class="ghost" id="out">Sign out</button>
-  </section>
+<div class="boot" id="boot"><div class="spin"></div></div>
+
+<!-- LOGIN -->
+<div id="login" class="hide">
+  <div class="hero">
+    <div class="stack">
+      <div class="mini b"></div>
+      <div class="mini a"><div class="logo"></div><div class="ph"></div><i></i><i class="s"></i><div class="strip"></div></div>
+    </div>
+  </div>
+  <div class="sheet"><div class="sheet-in">
+    <h1>Staff ID Cards</h1>
+    <div class="field"><input id="email" type="email" placeholder=" " autocomplete="username" inputmode="email"><label for="email">Email</label></div>
+    <div class="field"><input id="pw" type="password" placeholder=" " autocomplete="current-password"><label for="pw">Password</label>
+      <button class="eye" id="eye" type="button" aria-label="Show password">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+      </button>
+    </div>
+    <button class="primary" id="go">Sign in</button>
+    <div class="err" id="err"></div>
+  </div></div>
 </div>
+
+<!-- APP -->
+<div id="app" class="hide">
+  <header>
+    <div class="plate" id="hLogo"></div>
+    <button class="switch" id="hSwitch"><span id="hName"></span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <button class="avatar" id="avatar"></button>
+  </header>
+  <div class="menu hide" id="menu">
+    <b id="mName"></b><span class="pill" id="mRole"></span>
+    <button id="out">Sign out</button>
+  </div>
+  <main>
+    <section class="cover">
+      <h2 id="cName"></h2><small id="cReg"></small>
+      <div class="stats">
+        <div class="stat"><b id="sActive">0</b><span>Active</span></div>
+        <div class="stat"><b id="sOff">0</b><span>Inactive</span></div>
+        <div class="stat"><b id="sAll">0</b><span>Total</span></div>
+      </div>
+    </section>
+    <div class="bar"><input class="search" id="q" placeholder="Search staff" autocomplete="off"></div>
+    <div class="list" id="list"></div>
+  </main>
+  <button class="fab" id="add">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add staff
+  </button>
+</div>
+
+<!-- WELCOME POPUP -->
+<div id="welcome" class="overlay hide">
+  <div class="w">
+    <h1 id="wHello"></h1>
+    <p>Choose a company</p>
+    <div class="tiles" id="tiles"></div>
+  </div>
+</div>
+
+<div id="toast"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const sb = supabase.createClient(APP_CONFIG.SUPABASE_URL, APP_CONFIG.SUPABASE_KEY);
+const LOGOS = { CMC: 'logos/cmc-logo-transparent.svg', TSL: 'logos/tsl-logo.svg' };
+const S = { me: null, companies: [], staff: [], current: null };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = { get(k){ try{ return localStorage.getItem(k) }catch(e){ return null } }, set(k,v){ try{ localStorage.setItem(k,v) }catch(e){} } };
+const sstore = { get(k){ try{ return sessionStorage.getItem(k) }catch(e){ return null } }, set(k,v){ try{ sessionStorage.setItem(k,v) }catch(e){} } };
 
-async function show() {
-  const { data: { session } } = await sb.auth.getSession();
-  $('login').classList.toggle('hide', !!session);
-  $('home').classList.toggle('hide', !session);
-  if (!session) return;
-  const { data: me, error } = await sb.from('profiles').select('full_name,role,active').eq('id', session.user.id).single();
-  if (error || !me || !me.active) { const why = error ? error.message : (!me ? 'no profile row' : 'inactive'); await sb.auth.signOut(); $('err').textContent = 'Cannot load account (' + why + ').'; $('login').classList.remove('hide'); $('home').classList.add('hide'); return; }
-  const h = new Date().getHours();
-  $('hello').textContent = (h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening') + (me.full_name ? ', ' + me.full_name : '');
-  $('role').textContent = me.role.toUpperCase();
-  const { data: cos } = await sb.from('companies').select('code,name').order('code');
-  $('cos').innerHTML = (cos && cos.length ? cos : []).map(c => `<li>${c.name} (${c.code})</li>`).join('') || '<li>None assigned yet. Ask the admin.</li>';
+function view(name){
+  $('boot').classList.add('hide');
+  $('login').classList.toggle('hide', name !== 'login');
+  $('app').classList.toggle('hide', name !== 'app');
 }
+function toast(msg){ const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 2200); }
+const logoImg = c => LOGOS[c.code] ? `<img src="${LOGOS[c.code]}" alt="${esc(c.name)}">` : `<b>${esc(c.code)}</b>`;
+const initials = n => (n || '?').split(/\s+/).filter(Boolean).slice(0,2).map(w => w[0].toUpperCase()).join('');
 
+/* ---------- LOGIN ---------- */
+$('eye').onclick = () => { const p = $('pw'); p.type = p.type === 'password' ? 'text' : 'password'; };
+$('pw').addEventListener('keydown', e => { if (e.key === 'Enter') $('go').click(); });
 $('go').onclick = async () => {
   $('err').textContent = '';
-  const { error } = await sb.auth.signInWithPassword({ email: $('email').value.trim(), password: $('pw').value });
-  if (error) $('err').textContent = error.message; else show();
+  const email = $('email').value.trim(), password = $('pw').value;
+  if (!email || !password) { $('err').textContent = 'Enter email and password'; return; }
+  $('go').disabled = true; $('go').textContent = 'Signing in…';
+  const { error } = await sb.auth.signInWithPassword({ email, password });
+  $('go').disabled = false; $('go').textContent = 'Sign in';
+  if (error) { $('err').textContent = /invalid/i.test(error.message) ? 'Wrong email or password' : error.message; return; }
+  sstore.set('welcomed', '');
+  boot();
 };
-$('out').onclick = async () => { await sb.auth.signOut(); show(); };
-show();
+$('out').onclick = async () => { await sb.auth.signOut(); $('menu').classList.add('hide'); sstore.set('welcomed',''); S.current = null; view('login'); };
+
+/* ---------- BOOT ---------- */
+async function boot(){
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) return view('login');
+  const [meR, coR, stR] = await Promise.all([
+    sb.from('profiles').select('full_name,role,active').eq('id', session.user.id).single(),
+    sb.from('companies').select('*').eq('active', true).order('code'),
+    sb.from('staff').select('id,company_id,full_name,title,staff_no,status,created_at').order('created_at', { ascending: false }).limit(5000)
+  ]);
+  if (meR.error || !meR.data || !meR.data.active) {
+    await sb.auth.signOut(); view('login');
+    $('err').textContent = 'Cannot load account' + (meR.error ? ' (' + meR.error.message + ')' : '');
+    return;
+  }
+  S.me = meR.data; S.companies = coR.data || []; S.staff = stR.data || [];
+  $('avatar').textContent = initials(S.me.full_name || session.user.email);
+  $('mName').textContent = S.me.full_name || session.user.email;
+  $('mRole').textContent = S.me.role.toUpperCase();
+  view('app');
+
+  if (!S.companies.length) { $('cName').textContent = 'No company assigned'; $('hName').textContent = 'No company'; renderList(); return; }
+  const last = store.get('idcard.company');
+  if (S.companies.length === 1) return pick(S.companies[0]);
+  if (!sstore.get('welcomed')) { sstore.set('welcomed','1'); return openWelcome(); }
+  pick(S.companies.find(c => c.code === last) || S.companies[0]);
+}
+
+/* ---------- WELCOME ---------- */
+function openWelcome(){
+  const h = new Date().getHours();
+  const first = (S.me.full_name || '').split(/\s+/)[0];
+  $('wHello').textContent = (h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening') + (first ? ',\n' + first : '');
+  $('wHello').style.whiteSpace = 'pre-line';
+  const last = store.get('idcard.company');
+  $('tiles').innerHTML = S.companies.map(c => {
+    const n = S.staff.filter(s => s.company_id === c.id && s.status === 'active').length;
+    return `<button class="tile" data-code="${esc(c.code)}" style="--c:${esc(c.brand_color)}">
+      ${c.code === last ? '<span class="last">Last used</span>' : ''}
+      <div class="lg">${logoImg(c)}</div>
+      <div class="tx"><b>${esc(c.name)}</b><span>${n} active staff</span></div>
+      <svg class="go" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
+    </button>`;
+  }).join('');
+  $('tiles').querySelectorAll('.tile').forEach(b => b.onclick = () => pick(S.companies.find(c => c.code === b.dataset.code)));
+  $('welcome').classList.remove('hide');
+}
+
+/* ---------- COMPANY + DASHBOARD ---------- */
+function pick(c){
+  S.current = c; store.set('idcard.company', c.code);
+  const r = document.documentElement.style;
+  r.setProperty('--brand', c.brand_color); r.setProperty('--accent', c.accent_color); r.setProperty('--tint', c.tint_color);
+  $('themeColor').content = c.brand_color;
+  $('welcome').classList.add('hide');
+  $('hLogo').innerHTML = logoImg(c);
+  $('hName').textContent = c.name;
+  $('hSwitch').style.pointerEvents = S.companies.length > 1 ? '' : 'none';
+  $('hSwitch').querySelector('svg').style.display = S.companies.length > 1 ? '' : 'none';
+  $('cName').textContent = c.name;
+  $('cReg').textContent = c.reg_no || '';
+  $('q').value = '';
+  renderList();
+  window.scrollTo(0, 0);
+}
+function renderList(){
+  const mine = S.current ? S.staff.filter(s => s.company_id === S.current.id) : [];
+  const a = mine.filter(s => s.status === 'active').length;
+  $('sActive').textContent = a; $('sOff').textContent = mine.length - a; $('sAll').textContent = mine.length;
+  const q = $('q').value.trim().toLowerCase();
+  const rows = mine.filter(s => !q || (s.full_name + ' ' + s.title + ' ' + s.staff_no).toLowerCase().includes(q));
+  if (!rows.length) {
+    $('list').innerHTML = `<div class="empty"><div class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><circle cx="12" cy="10" r="2.5"/><path d="M8 17c.8-2 2.2-3 4-3s3.2 1 4 3"/></svg></div><b>${q ? 'No match' : 'No staff yet'}</b></div>`;
+    return;
+  }
+  $('list').innerHTML = rows.map((s, i) => `<div class="row" style="animation-delay:${Math.min(i,10)*30}ms">
+    <div class="av">${esc(initials(s.full_name))}</div>
+    <div class="t"><b>${esc(s.full_name)}</b><span>${esc(s.title)}</span></div>
+    <div style="text-align:right"><div class="no mono">${esc(s.staff_no)}</div><span class="no"><i class="dot ${s.status === 'active' ? '' : 'off'}"></i>${s.status === 'active' ? 'Active' : 'Inactive'}</span></div>
+  </div>`).join('');
+}
+
+$('q').oninput = renderList;
+$('hSwitch').onclick = openWelcome;
+$('add').onclick = () => toast('Add staff comes in the next step');
+$('avatar').onclick = e => { e.stopPropagation(); $('menu').classList.toggle('hide'); };
+document.addEventListener('click', e => { if (!$('menu').contains(e.target)) $('menu').classList.add('hide'); });
+
+boot();
 </script>
 </body>
 </html>
