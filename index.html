@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#7617AF" id="themeColor">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
 <title>Staff ID Cards</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -62,7 +64,7 @@ header{position:sticky;top:0;z-index:20;background:#ffffffee;backdrop-filter:blu
 .switch{flex:1;min-width:0;display:flex;align-items:center;gap:6px;border:0;background:var(--tint);color:var(--brand);padding:0 14px;height:42px;border-radius:12px;font-weight:700;font-size:15px;text-align:left;transition:background .4s,color .4s}
 .switch span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
 .avatar{width:42px;height:42px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-weight:700;font-size:14px}
-.menu{position:absolute;right:16px;top:calc(60px + env(safe-area-inset-top));background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 50px #0003;padding:14px;min-width:210px;z-index:30}
+.menu{position:absolute;right:16px;top:calc(60px + env(safe-area-inset-top));background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 50px #0003;padding:14px;min-width:230px;z-index:30}
 .menu b{display:block;font-size:15px}
 .pill{display:inline-block;margin:6px 0 12px;padding:3px 10px;border-radius:99px;background:var(--tint);color:var(--brand);font-size:11px;font-weight:700;letter-spacing:.06em}
 .menu button{width:100%;height:42px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-weight:600;color:#c0262d}
@@ -165,6 +167,13 @@ main{max-width:760px;margin:0 auto;padding:16px 16px calc(110px + env(safe-area-
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 
+
+.reissue{display:block;width:100%;height:50px;border-radius:14px;border:1.5px solid #f0c7cb;background:#fff;color:#c0262d;font-weight:700;margin:4px 0 8px}
+.ev{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:8px;display:flex;gap:12px;align-items:center}
+.ev .ac{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:4px 10px;border-radius:99px;background:var(--tint);color:var(--brand);flex:none}
+.ev .tx{flex:1;min-width:0;font-size:14px;font-weight:600}
+.ev small{display:block;color:var(--mut);font-weight:500;font-size:12px;margin-top:2px}
+
 /* ============ WELCOME ============ */
 .overlay{position:fixed;inset:0;z-index:50;background:linear-gradient(170deg,#1b0b29,#3a0f5a 60%,#4a1636);overflow:auto;display:flex;animation:fade .3s}
 @keyframes fade{from{opacity:0}}
@@ -226,7 +235,7 @@ main{max-width:760px;margin:0 auto;padding:16px 16px calc(110px + env(safe-area-
   </header>
   <div class="menu hide" id="menu">
     <b id="mName"></b><span class="pill" id="mRole"></span>
-    <button class="dsig hide" id="dirSig">Director signature</button><button id="out">Sign out</button>
+    <button class="dsig" id="csv">Export CSV</button><button class="dsig hide" id="actBtn">Activity log</button><button class="dsig hide" id="dirSig">Director signature</button><button id="out">Sign out</button>
   </div>
   <main>
     <section class="cover">
@@ -268,6 +277,7 @@ main{max-width:760px;margin:0 auto;padding:16px 16px calc(110px + env(safe-area-
         <button id="sigBtn" type="button">Upload</button><button class="rm hide" id="sigRm" type="button">✕</button>
       </div>
       <div class="seg hide" id="seg"><button data-v="active" class="on">Active</button><button data-v="inactive">Inactive</button></div>
+      <button class="reissue hide" id="reissue" type="button">Reissue QR code</button>
       <div class="err" id="fErr"></div>
     </div>
     <div id="fCrop" class="crop hide">
@@ -307,6 +317,13 @@ main{max-width:760px;margin:0 auto;padding:16px 16px calc(110px + env(safe-area-
   <button data-m="cancel" style="border-color:transparent;color:var(--mut)">Cancel</button>
 </div></div>
 
+
+<!-- ACTIVITY LOG -->
+<div id="logv" class="full hide">
+  <div class="fh"><button class="x" id="lClose" aria-label="Close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><b>Activity</b></div>
+  <div class="fscroll"><div class="fwrap" id="logList"></div></div>
+</div>
+
 <!-- WELCOME POPUP -->
 <div id="welcome" class="overlay hide">
   <div class="w">
@@ -325,7 +342,7 @@ main{max-width:760px;margin:0 auto;padding:16px 16px calc(110px + env(safe-area-
 const $ = id => document.getElementById(id);
 const sb = supabase.createClient(APP_CONFIG.SUPABASE_URL, APP_CONFIG.SUPABASE_KEY);
 const LOGOS = { CMC: 'logos/cmc-logo-transparent.svg', TSL: 'logos/tsl-logo.svg' };
-const STAFF_COLS = 'id,company_id,office_id,full_name,title,staff_no,status,created_at,photo_path,thumb_path,signature_path,joined_on,verify_token';
+const STAFF_COLS = 'id,company_id,office_id,full_name,title,staff_no,status,created_at,photo_path,thumb_path,signature_path,joined_on,verify_token,has_verify_photo';
 const BUCKET = 'staff-media';
 const S = { offices: [], me: null, companies: [], staff: [], current: null };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -377,6 +394,7 @@ async function boot(){
   $('mName').textContent = S.me.full_name || session.user.email;
   $('mRole').textContent = S.me.role.toUpperCase();
   $('dirSig').classList.toggle('hide', !['admin','support'].includes(S.me.role));
+  $('actBtn').classList.toggle('hide', !['admin','support'].includes(S.me.role));
   view('app');
 
   if (!S.companies.length) { $('cName').textContent = 'No company assigned'; $('hName').textContent = 'No company'; renderList(); return; }
@@ -581,7 +599,7 @@ async function openForm(st){
   $('officeF').classList.toggle('hide', S.offices.length < 2);
   $('fOffice').innerHTML = S.offices.map(o => `<option value="${o.id}">${esc(o.name)}</option>`).join('');
   if (st) $('fOffice').value = st.office_id; $('fOffice').disabled = !!st;
-  $('seg').classList.toggle('hide', !st); setStatusUI(st ? st.status : 'active');
+  $('seg').classList.toggle('hide', !st); $('reissue').classList.toggle('hide', !st); setStatusUI(st ? st.status : 'active');
   setPhotoUI(null); setSigUI(null);
   $('fCrop').classList.add('hide'); $('fMain').classList.remove('hide'); $('fBar').classList.remove('hide');
   $('form').classList.remove('hide'); document.body.style.overflow = 'hidden';
@@ -616,7 +634,7 @@ $('fSave').onclick = async () => {
   try {
     const patch = { full_name: name, title, joined_on: $('fJoined').value || null };
     const old = [];
-    if (F.photo) { if (st && st.photo_path) old.push(st.photo_path, st.thumb_path); patch.photo_path = await up('photo-' + stamp + '.jpg', F.photo.blob, 'image/jpeg'); patch.thumb_path = await up('thumb-' + stamp + '.jpg', F.photo.thumb, 'image/jpeg'); }
+    if (F.photo) { if (st && st.photo_path) old.push(st.photo_path, st.thumb_path); patch.photo_path = await up('photo-' + stamp + '.jpg', F.photo.blob, 'image/jpeg'); patch.thumb_path = await up('thumb-' + stamp + '.jpg', F.photo.thumb, 'image/jpeg'); patch.thumb_data = await blobToDataURL(F.photo.thumb); }
     if (F.sig) { if (st && st.signature_path) old.push(st.signature_path); patch.signature_path = await up('sig-' + stamp + '.png', F.sig.blob, 'image/png'); }
     else if (F.sigRemoved && st && st.signature_path) { old.push(st.signature_path); patch.signature_path = null; }
     let row;
@@ -664,7 +682,7 @@ function cardFront(st, c){
   const row = (a, b) => b ? `<div style="display:flex;font-size:13px;line-height:1.55"><div style="width:62px;font-weight:600;color:${c.brand_color}">${a}</div><div>: ${esc(b)}</div></div>` : '';
   return `<div class="card" style="background:${esc(c.tint_color)}">${strips(c)}
   ${cardLogo(c, (CLOGO[c.code] || { w: 160 }).w, 'position:absolute;top:12px;left:50%;transform:translateX(-50%)')}
-  <div style="position:absolute;left:50%;top:86px;transform:translateX(-50%)"><div style="width:192px;height:192px;border-radius:18px;border:6px solid #fff;box-shadow:0 0 0 3px ${esc(c.accent_color)},0 6px 16px rgba(0,0,0,.25);box-sizing:border-box;overflow:hidden">${photo}</div></div>
+  <div style="position:absolute;left:50%;top:86px;transform:translateX(-50%)"><div style="width:192px;height:192px;border-radius:20px;border:4px solid ${esc(c.accent_color)};box-shadow:0 6px 16px rgba(0,0,0,.25);box-sizing:border-box;overflow:hidden;background:${esc(c.accent_color)}">${photo}</div></div>
   <div style="position:absolute;left:0;right:0;top:290px;text-align:center;padding:0 16px"><div style="font-size:${nfs}px;font-weight:800;letter-spacing:.02em;white-space:nowrap">${esc(name)}</div><div style="font-size:${tfs}px;font-weight:600;color:${c.brand_color};margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(st.title)}</div></div>
   <div style="position:absolute;left:62px;top:352px">${row('ID No', st.staff_no)}${row('Office', off)}${row('Joined', joined)}</div>
   <div style="position:absolute;left:50%;bottom:36px;transform:translateX(-50%);width:180px;text-align:center"><div style="height:44px;display:flex;align-items:flex-end;justify-content:center">${sigImg(sig, 44)}</div><div style="border-top:1.5px solid #1a1a1a;padding-top:3px;font-size:11.5px;color:#555">Staff signature</div></div>
@@ -748,7 +766,59 @@ $('dFile').onchange = async e => {
 };
 
 
-boot();
+/* ---------- STEP 6: verify photo backfill, CSV, activity, reissue ---------- */
+const blobToDataURL = b => new Promise(r => { const f = new FileReader(); f.onload = () => r(f.result); f.readAsDataURL(b); });
+async function backfillVerifyPhotos(){
+  const miss = S.staff.filter(s => s.thumb_path && !s.has_verify_photo).slice(0, 25);
+  if (!miss.length) return;
+  await signed(miss.map(s => s.thumb_path));
+  for (const s of miss) {
+    try {
+      const u = URLC[s.thumb_path]; if (!u) continue;
+      const d = await blobToDataURL(await (await fetch(u.url)).blob());
+      const r = await sb.from('staff').update({ thumb_data: d }).eq('id', s.id).select('id').single();
+      if (r.data) s.has_verify_photo = true;
+    } catch (e) {}
+  }
+}
+$('csv').onclick = () => {
+  $('menu').classList.add('hide');
+  const c = S.current; if (!c) return toast('Choose a company first');
+  const q = v => { v = String(v ?? ''); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+  const rows = [['ID No', 'Full name', 'Job title', 'Office', 'Joined', 'Status', 'Added']];
+  S.staff.filter(s => s.company_id === c.id).sort((a, b) => (a.staff_no || '').localeCompare(b.staff_no || '')).forEach(s =>
+    rows.push([s.staff_no, s.full_name, s.title, (S.offices.find(o => o.id === s.office_id) || {}).name || '', s.joined_on || '', s.status, (s.created_at || '').slice(0, 10)]));
+  const blob = new Blob(['\ufeff' + rows.map(r => r.map(q).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = c.code + '-staff-' + today() + '.csv';
+  document.body.appendChild(a); a.click(); a.remove(); toast('CSV exported');
+};
+$('actBtn').onclick = async () => {
+  $('menu').classList.add('hide'); $('logv').classList.remove('hide'); document.body.style.overflow = 'hidden';
+  $('logList').innerHTML = '<div class="spin" style="margin:40px auto"></div>';
+  const [lg, pr] = await Promise.all([
+    sb.from('audit_log').select('at,user_id,action,details').order('at', { ascending: false }).limit(100),
+    sb.from('profiles').select('id,full_name,email')
+  ]);
+  if (lg.error) { $('logList').innerHTML = `<div class="err">${esc(lg.error.message)}</div>`; return; }
+  const who = {}; (pr.data || []).forEach(p => who[p.id] = p.full_name || p.email);
+  $('logList').innerHTML = (lg.data || []).map(e => {
+    const d = e.details || {};
+    return `<div class="ev"><span class="ac">${esc(e.action)}</span><div class="tx">${esc(d.name || 'Staff')}${d.staff_no ? ' · ' + esc(d.staff_no) : ''}<small>${esc(who[e.user_id] || 'System')} · ${new Date(e.at).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</small></div></div>`;
+  }).join('') || '<div class="empty"><b>No activity yet</b></div>';
+};
+$('lClose').onclick = () => { $('logv').classList.add('hide'); document.body.style.overflow = ''; };
+$('reissue').onclick = async () => {
+  const b = $('reissue'); if (!F.staff) return;
+  if (b.dataset.arm !== '1') { b.dataset.arm = '1'; b.textContent = 'Tap again: old QR stops working'; setTimeout(() => { b.dataset.arm = ''; b.textContent = 'Reissue QR code'; }, 4000); return; }
+  b.disabled = true; const { data, error } = await sb.rpc('reissue_card', { p_staff_id: F.staff.id });
+  b.disabled = false; b.dataset.arm = ''; b.textContent = 'Reissue QR code';
+  if (error) return toast(error.message);
+  F.staff.verify_token = data; toast('New QR issued. Reprint the card.');
+};
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+
+
+boot().then(backfillVerifyPhotos);
 </script>
 </body>
 </html>
