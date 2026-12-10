@@ -21,6 +21,7 @@ body{font-family:Inter,system-ui,sans-serif;background:linear-gradient(170deg,#1
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
 h1{margin:0;font-size:24px;font-weight:800;letter-spacing:.01em;padding:0 20px}
 .t{color:var(--c);font-weight:600;margin-top:4px;font-size:16px}
+.idn{display:inline-block;margin-top:12px;padding:6px 14px;border-radius:10px;background:#f6f4f9;font:600 14px ui-monospace,monospace;letter-spacing:.04em;color:#16121c}
 .co{margin:20px 0 0;padding:16px;background:#f6f4f9;color:#6b6573;font-size:13px;font-weight:600}
 .big{padding:36px 24px 28px}
 .big svg{display:block;margin:0 auto 14px}
@@ -58,7 +59,7 @@ function fail(msg){ box.innerHTML = `<div class="big">${CROSS('#c0262d')}<h1>${m
     box.innerHTML = `<div class="top">${logo}</div>
       <span class="badge ok"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Verified staff</span>
       <div class="ph">${r.photo ? `<img src="${r.photo}" alt="">` : ''}</div>
-      <h1>${esc(r.full_name)}</h1><div class="t">${esc(r.title)}</div>
+      <h1>${esc(r.full_name)}</h1><div class="t">${esc(r.title)}</div>${r.staff_no ? `<div class="idn">ID No: ${esc(r.staff_no)}</div>` : ''}
       <div class="co">${esc(r.company_name)}</div>`;
   } catch (e) { fail('Could not verify. Try again.'); }
 })();
