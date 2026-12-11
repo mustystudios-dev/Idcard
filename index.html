@@ -684,7 +684,7 @@ const CLOGO = { CMC: { w: 126 }, TSL: { w: 150 } };
 const IC = { p: 'M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z', m: 'M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z', a: 'M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z' };
 const SIL = '<svg viewBox="0 0 100 100" width="100%" height="100%"><rect width="100" height="100" fill="#e6e6ec"/><circle cx="50" cy="40" r="17" fill="#b4b4c0"/><path d="M14 100c0-24 16-36 36-36s36 12 36 36z" fill="#b4b4c0"/></svg>';
 const cardLogo = (c, w, extra = '') => LOGOS[c.code] ? `<img src="${LOGOS[c.code]}" alt="${esc(c.name)}" style="width:${w}px;display:block;${extra}">` : `<div style="font-weight:800;font-size:22px;color:${c.brand_color}">${esc(c.name)}</div>`;
-const strips = c => `<svg style="position:absolute;inset:0" viewBox="0 0 324 514" width="324" height="514"><polygon points="0,498 324,482 324,514 0,514" fill="${c.brand_color}"/><polygon points="0,490 324,474 324,482 0,498" fill="${c.accent_color}"/></svg>`;
+const strips = c => `<svg style="position:absolute;inset:0" viewBox="0 0 324 514" width="324" height="514"><rect x="0" y="490" width="324" height="24" fill="${c.brand_color}"/><rect x="0" y="484" width="324" height="6" fill="${c.accent_color}"/></svg>`;
 const sigImg = (url, h, w, k) => url ? `<img src="${url}" alt="" style="display:block;flex:none;max-height:${h * k}px;max-width:${w * k}px">` : '';
 const setSigZone = (el, url, h, w, k) => { el.innerHTML = sigImg(url, h, w, k); };
 
@@ -703,27 +703,27 @@ function cardFront(st, c){
   const joined = st.joined_on ? new Date(st.joined_on + 'T00:00:00').toLocaleDateString('en-GB', { month: 'short', year: 'numeric' }) : '';
   const name = st.full_name.toUpperCase(), nl = name.length;
   const nfs = nl <= 16 ? 24 : nl <= 20 ? 21 : nl <= 24 ? 18 : nl <= 30 ? 15 : 13;
-  const tfs = st.title.length <= 26 ? 15 : 13;
-  const row = (a, b) => b ? `<div style="display:flex;font-size:13px;line-height:1.55"><div style="width:62px;font-weight:600;color:${c.brand_color}">${a}</div><div>: ${esc(b)}</div></div>` : '';
+  const tfs = st.title.length <= 22 ? 15 : 13;
+  const row = (a, b) => b ? `<div style="display:flex;font-size:13px;line-height:1.55"><div style="width:62px;font-weight:800;color:${c.brand_color}">${a}</div><div style="font-weight:600;color:#111">: ${esc(b)}</div></div>` : '';
   return `<div class="card" style="background:${esc(c.tint_color)}">${strips(c)}
   ${cardLogo(c, (CLOGO[c.code] || { w: 160 }).w, 'position:absolute;top:12px;left:50%;transform:translateX(-50%)')}
   <div style="position:absolute;left:50%;top:86px;transform:translateX(-50%)"><div style="width:192px;height:192px;border-radius:20px;border:4px solid ${esc(c.accent_color)};box-shadow:0 6px 16px rgba(0,0,0,.25);box-sizing:border-box;overflow:hidden;background:${esc(c.accent_color)}">${photo}</div></div>
-  <div style="position:absolute;left:0;right:0;top:290px;text-align:center;padding:0 16px"><div style="font-size:${nfs}px;font-weight:800;letter-spacing:.02em;white-space:nowrap">${esc(name)}</div><div style="font-size:${tfs}px;font-weight:600;color:${c.brand_color};margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(st.title)}</div></div>
+  <div style="position:absolute;left:0;right:0;top:290px;text-align:center;padding:0 16px"><div style="font-size:${nfs}px;font-weight:800;letter-spacing:.02em;white-space:nowrap">${esc(name)}</div><div style="font-size:${tfs}px;font-weight:800;color:${c.brand_color};margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(st.title)}</div></div>
   <div style="position:absolute;left:62px;top:348px">${row('ID No', st.staff_no)}${row('Office', off)}${row('Joined', joined)}</div>
-  <div style="position:absolute;left:50%;bottom:36px;transform:translateX(-50%);width:180px;text-align:center"><div style="height:44px;display:flex;align-items:flex-end;justify-content:center">${sigImg(sig, 54, 180, st.sig_scale || 1)}</div><div style="border-top:1.5px solid #1a1a1a;padding-top:3px;font-size:11.5px;color:#555">Staff signature</div></div>
+  <div style="position:absolute;left:50%;bottom:36px;transform:translateX(-50%);width:180px;text-align:center"><div style="height:44px;display:flex;align-items:flex-end;justify-content:center">${sigImg(sig, 54, 180, st.sig_scale || 1)}</div><div style="border-top:2px solid #111;padding-top:3px;font-size:11.5px;font-weight:600;color:#222">Staff signature</div></div>
   </div>`;
 }
 function cardBack(st, c){
   const dsig = c.director_signature_path && URLC[c.director_signature_path] ? URLC[c.director_signature_path].url : '';
   const url = (c.verify_base || location.origin).replace(/\/+$/, '') + '/verify?t=' + st.verify_token;
-  const ct = (k, t) => t ? `<div style="display:flex;align-items:center;gap:10px;margin-top:7px"><div style="width:22px;height:22px;border-radius:50%;background:${c.brand_color};display:flex;align-items:center;justify-content:center;flex:none"><svg viewBox="0 0 24 24" width="12" height="12"><path d="${IC[k]}" fill="#fff"/></svg></div><div style="font-size:12.5px;line-height:1.35;color:#222;min-width:0">${esc(t)}</div></div>` : '';
+  const ct = (k, t) => t ? `<div style="display:flex;align-items:center;gap:10px;margin-top:7px"><div style="width:22px;height:22px;border-radius:50%;background:${c.brand_color};display:flex;align-items:center;justify-content:center;flex:none"><svg viewBox="0 0 24 24" width="12" height="12"><path d="${IC[k]}" fill="#fff"/></svg></div><div style="font-size:12.5px;line-height:1.35;font-weight:600;color:#111;min-width:0">${esc(t)}</div></div>` : '';
   return `<div class="card" style="background:#fff">${strips(c)}
   <div style="position:absolute;left:22px;right:22px;top:22px;bottom:48px;display:flex;flex-direction:column;justify-content:space-between;text-align:center">
-   <div><div style="font-size:12px;font-weight:800;letter-spacing:.1em;color:${c.brand_color}">THIS IS TO CERTIFY THAT</div><div style="font-size:12.5px;line-height:1.45;color:#333;margin-top:5px">the holder of this identity card, whose photograph, name and signature appear on it, is a staff of:</div></div>
+   <div><div style="font-size:12px;font-weight:800;letter-spacing:.1em;color:${c.brand_color}">THIS IS TO CERTIFY THAT</div><div style="font-size:12.5px;line-height:1.45;font-weight:600;color:#111;margin-top:5px">the holder of this identity card, whose photograph, name and signature appear on it, is a staff of:</div></div>
    <div style="display:flex;justify-content:center">${cardLogo(c, 170)}</div>
    <div style="display:flex;justify-content:space-between;align-items:flex-end">
-     <div style="text-align:center"><div style="padding:6px;border:2px solid ${c.brand_color};border-radius:10px;background:#fff;display:inline-block;line-height:0">${qrSvg(url, 100)}</div><div style="font-size:12px;font-weight:600;margin-top:5px">Scan to verify</div></div>
-     <div style="text-align:center;width:150px"><div style="height:90px;display:flex;align-items:flex-end;justify-content:center">${sigImg(dsig, 70, 150, c.director_sig_scale || 1)}</div><div style="border-top:1.5px solid #1a1a1a;padding-top:3px;font-size:12.5px;font-weight:600">Authorised Signature</div></div>
+     <div style="text-align:center"><div style="padding:6px;border:2px solid ${c.brand_color};border-radius:10px;background:#fff;display:inline-block;line-height:0">${qrSvg(url, 100)}</div><div style="font-size:12px;font-weight:800;margin-top:5px">Scan to verify</div></div>
+     <div style="text-align:center;width:150px"><div style="height:90px;display:flex;align-items:flex-end;justify-content:center">${sigImg(dsig, 70, 150, c.director_sig_scale || 1)}</div><div style="border-top:2px solid #111;padding-top:3px;font-size:12.5px;font-weight:800">Authorised Signature</div></div>
    </div>
    <div style="text-align:left;border-top:1px solid #dcc9d4;padding-top:2px">${ct('p', c.phone)}${ct('m', c.email)}${ct('a', c.address)}</div>
   </div></div>`;
